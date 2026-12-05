@@ -1,0 +1,10 @@
+fastapi==0.123.5
+uvicorn[standard]==0.38.0
+psycopg[binary]==3.2.12
+python-multipart==0.0.20
+pydantic==2.12.5
+pytest==9.0.1
+httpx==0.28.1
+PyJWT[crypto]==2.10.1
+fastembed==0.9.1
+mcp==2.2.0

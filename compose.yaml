@@ -1,0 +1,90 @@
+name: supportcopilot
+
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.7-pg17
+    environment:
+      POSTGRES_DB: supportcopilot
+      POSTGRES_USER: supportcopilot
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-supportcopilot}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-55432}:5432"
+    volumes:
+      - supportcopilot_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U supportcopilot -d supportcopilot"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+  backend:
+    build: ./fastapi-backend
+    environment:
+      DATABASE_URL: postgresql://supportcopilot:${POSTGRES_PASSWORD:-supportcopilot}@postgres:5432/supportcopilot
+      MAX_UPLOAD_BYTES: ${MAX_UPLOAD_BYTES:-104857600}
+      MAX_SOURCE_BYTES: ${MAX_SOURCE_BYTES:-104857600}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-BAAI/bge-small-en-v1.5}
+      OLLAMA_URL: ${OLLAMA_URL:-}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:1.5b}
+      SERVICENOW_MCP_URL: ${SERVICENOW_MCP_URL:-http://servicenow-mcp:8001/mcp}
+      ENTRA_TENANT_ID: ${ENTRA_TENANT_ID:-}
+      ENTRA_API_CLIENT_ID: ${ENTRA_API_CLIENT_ID:-}
+      ENTRA_AUDIENCE: ${ENTRA_AUDIENCE:-}
+      ENTRA_REQUIRED_SCOPE: ${ENTRA_REQUIRED_SCOPE:-access_as_user}
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  agent-api:
+    build: ./fastapi-backend
+    command: ["uvicorn", "app.agent_main:app", "--host", "0.0.0.0", "--port", "8002"]
+    environment:
+      DATABASE_URL: postgresql://supportcopilot:${POSTGRES_PASSWORD:-supportcopilot}@postgres:5432/supportcopilot
+      MAX_UPLOAD_BYTES: ${MAX_UPLOAD_BYTES:-104857600}
+      MAX_SOURCE_BYTES: ${MAX_SOURCE_BYTES:-104857600}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-BAAI/bge-small-en-v1.5}
+      OLLAMA_URL: ${OLLAMA_URL:-}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:1.5b}
+      SERVICENOW_MCP_URL: ${SERVICENOW_MCP_URL:-http://servicenow-mcp:8001/mcp}
+      ENTRA_TENANT_ID: ${ENTRA_TENANT_ID:-}
+      ENTRA_API_CLIENT_ID: ${ENTRA_API_CLIENT_ID:-}
+      ENTRA_AUDIENCE: ${ENTRA_AUDIENCE:-}
+      ENTRA_REQUIRED_SCOPE: ${ENTRA_REQUIRED_SCOPE:-access_as_user}
+    ports:
+      - "127.0.0.1:8002:8002"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    environment:
+      VITE_API_TARGET: http://backend:8000
+    ports:
+      - "127.0.0.1:5173:5173"
+    depends_on:
+      - backend
+
+  servicenow-mcp:
+    profiles: ["servicenow"]
+    build: ./servicenow-mcp
+    environment:
+      MCP_TRANSPORT: streamable-http
+      MCP_HOST: 0.0.0.0
+      MCP_PORT: 8001
+      SN_INSTANCE: ${SN_INSTANCE:-}
+      SN_AUTH_MODE: ${SN_AUTH_MODE:-basic}
+      SN_USERNAME: ${SN_USERNAME:-}
+      SN_PASSWORD: ${SN_PASSWORD:-}
+      SN_TOKEN: ${SN_TOKEN:-}
+      SN_COOKIE: ${SN_COOKIE:-}
+      SN_XSRF_TOKEN: ${SN_XSRF_TOKEN:-}
+      SN_VERIFY_SSL: ${SN_VERIFY_SSL:-true}
+      SN_TIMEOUT_SECONDS: ${SN_TIMEOUT_SECONDS:-30}
+    ports:
+      - "127.0.0.1:${SN_MCP_PORT:-8001}:8001"
+
+volumes:
+  supportcopilot_postgres:

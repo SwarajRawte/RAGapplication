@@ -1,0 +1,1 @@
+"""SupportCopilot FastAPI application."""

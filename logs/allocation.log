@@ -1,0 +1,4 @@
+# SYNTHETIC DEMO FIXTURE dataset=phase2-v1
+2026-01-15T11:55:00Z ERROR DemoAllocationService code=ALLOCATION_REJECTED entity=ALLOC01 correlation=DEMO-CORR-1010 message="Synthetic allocation was rejected; this log does not establish the underlying reason."
+2026-01-15T11:55:00Z ERROR DemoAllocationService code=LOCATION_INACTIVE entity=ALLOC02 correlation=DEMO-CORR-1011 message="Synthetic allocator reported an inactive location; verify the location observation independently."
+2026-01-15T11:55:00Z WARN DemoAllocationService code=REPEATED_REQUEST entity=ALLOC03 correlation=DEMO-CORR-1012 message="Synthetic request key was seen more than once."

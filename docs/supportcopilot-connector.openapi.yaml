@@ -1,0 +1,87 @@
+swagger: "2.0"
+info:
+  title: SupportCopilot Agent API
+  description: Secure read-only incident search for the Microsoft 365 SupportCopilot agent.
+  version: "1.0.0"
+host: jk781qg9-8002.inc1.devtunnels.ms
+basePath: /
+schemes:
+  - https
+consumes:
+  - application/json
+produces:
+  - application/json
+securityDefinitions:
+  entraOAuth:
+    type: oauth2
+    flow: accessCode
+    authorizationUrl: https://login.microsoftonline.com/REPLACE_TENANT_ID/oauth2/v2.0/authorize
+    tokenUrl: https://login.microsoftonline.com/REPLACE_TENANT_ID/oauth2/v2.0/token
+    scopes:
+      api://REPLACE_API_CLIENT_ID/access_as_user: Ask SupportCopilot questions as the signed-in user.
+security:
+  - entraOAuth:
+      - api://REPLACE_API_CLIENT_ID/access_as_user
+paths:
+  /api/agent/chat:
+    post:
+      operationId: AskSupportCopilot
+      summary: Ask SupportCopilot
+      description: Search authorized local and ServiceNow incident data. This operation cannot upload or modify source material.
+      x-ms-summary: Ask SupportCopilot
+      x-ms-visibility: important
+      parameters:
+        - in: body
+          name: body
+          required: true
+          schema:
+            $ref: "#/definitions/AgentChatInput"
+      responses:
+        "200":
+          description: SupportCopilot response
+          schema:
+            $ref: "#/definitions/AgentChatResponse"
+        "401":
+          description: Missing or invalid Microsoft Entra access token
+        "403":
+          description: The signed-in user lacks the required delegated scope
+definitions:
+  AgentChatInput:
+    type: object
+    required:
+      - message
+    properties:
+      message:
+        type: string
+        minLength: 1
+        maxLength: 500
+        description: The employee's incident or troubleshooting question.
+        x-ms-summary: Question
+      conversation_id:
+        type: string
+        maxLength: 200
+        description: Optional caller-provided conversation identifier.
+        x-ms-summary: Conversation ID
+  AgentChatResponse:
+    type: object
+    required:
+      - answer
+      - incidents
+      - source_status
+    properties:
+      answer:
+        type: string
+        description: A concise answer grounded in authorized incident sources.
+      conversation_id:
+        type: string
+        x-nullable: true
+      incidents:
+        type: array
+        items:
+          type: object
+        description: Matching incident records from authorized sources.
+      source_status:
+        type: object
+        additionalProperties:
+          type: string
+        description: Availability of local and ServiceNow sources.

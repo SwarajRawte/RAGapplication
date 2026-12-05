@@ -1,0 +1,7 @@
+# SYNTHETIC DEMO FIXTURE dataset=phase2-v1
+2026-01-15T11:55:00Z ERROR DemoJobRunner code=JOB_FAILED entity=JOB01 correlation=DEMO-CORR-1013 message="Synthetic runner reported job failure after retries; job-state analysis is separate."
+2026-01-15T11:55:00Z WARN DemoJobRunner code=DEPENDENCY_BLOCKED entity=JOB02 correlation=DEMO-CORR-1014 message="Synthetic runner reported a dependency wait."
+2026-01-15T11:55:00Z WARN DemoJobRunner code=HEARTBEAT_DELAY entity=JOB03 correlation=DEMO-CORR-1015 message="Synthetic runner has not received a recent heartbeat."
+2026-01-15T11:55:00Z INFO DemoExportService code=EXPORT_REQUESTED entity=JOB04 correlation=DEMO-CORR-1016 message="Synthetic export was requested; this is not proof of physical output."
+2026-01-15T11:55:00Z WARN DemoExportService code=EMPTY_OUTPUT_REPORTED entity=FILE01 correlation=DEMO-CORR-1017 message="Synthetic manifest reports empty output; physical verification has not run."
+2026-01-15T11:55:00Z ERROR DemoTransferService code=TRANSFER_FAILED entity=FILE02 correlation=DEMO-CORR-1018 message="Synthetic transfer was reported failed; no real transfer or filesystem check occurred."

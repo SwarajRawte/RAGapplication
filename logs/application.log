@@ -1,0 +1,12 @@
+# SYNTHETIC DEMO FIXTURE dataset=phase2-v1
+# No real application/production/customer data. Reference clock: 2026-01-15T12:00:00Z.
+2026-01-15T11:55:00Z ERROR DemoGoodsImport code=ORA-00001 entity=G01 correlation=DEMO-CORR-1003 message="SIMULATED ORA-00001: unique constraint violation; demo insert rejected; PostgreSQL itself does not emit ORA codes."
+2026-01-15T11:55:00Z ERROR DemoCatalogService code=NULL_REFERENCE entity=DEMO-CATALOG correlation=DEMO-CORR-1019 message="Synthetic NullPointerException while reading optional demo metadata."
+java.lang.NullPointerException: synthetic metadata missing
+    at demo.catalog.SyntheticCatalog.lookup(SyntheticCatalog.java:42)
+2026-01-15T11:55:00Z ERROR DemoGateway code=UPSTREAM_TIMEOUT entity=DEMO-GATEWAY correlation=DEMO-CORR-1020 message="Synthetic gateway request timed out; attempt=1."
+2026-01-15T11:55:10Z ERROR DemoGateway code=UPSTREAM_TIMEOUT entity=DEMO-GATEWAY correlation=DEMO-CORR-1020 message="Synthetic gateway request timed out; attempt=2."
+2026-01-15T11:55:20Z ERROR DemoGateway code=UPSTREAM_TIMEOUT entity=DEMO-GATEWAY correlation=DEMO-CORR-1020 message="Synthetic gateway request timed out; attempt=3."
+2026-01-15T11:55:00Z INFO DemoOrderService code=ORDER_COMPLETED entity=ORD10 correlation=DEMO-CORR-1021 message="Synthetic order completed successfully."
+2026-01-15T09:00:00Z ERROR DemoGateway code=UPSTREAM_TIMEOUT entity=DEMO-GATEWAY correlation=DEMO-CORR-1020 message="Synthetic out-of-window negative control; must not join the current incident."
+2026-01-15T11:55:00Z ERROR DemoOrderService code=OTHER_REQUEST_ERROR entity=ORD10 correlation=DEMO-UNRELATED-REQUEST message="Synthetic conflicting-correlation negative control; must not corroborate INC1021."

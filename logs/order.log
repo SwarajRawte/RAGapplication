@@ -1,0 +1,6 @@
+# SYNTHETIC DEMO FIXTURE dataset=phase2-v1
+2026-01-15T11:55:00Z WARN DemoOrderService code=DUPLICATE_REFERENCE entity=ORD11 correlation=DEMO-CORR-1001 message="Synthetic incoming reference appears on more than one order."
+2026-01-15T11:55:00Z WARN DemoOrderService code=ORDER_LOOKUP_EMPTY entity=ORD404 correlation=DEMO-CORR-1002 message="Synthetic order lookup returned no rows."
+2026-01-15T11:55:00Z WARN DemoOrderService code=PROCESSING_DELAY entity=ORD01 correlation=DEMO-CORR-1007 message="Synthetic order remains in processing."
+2026-01-15T11:55:00Z ERROR DemoPackingService code=PACKING_GROUP_MISSING entity=ORD02 correlation=DEMO-CORR-1008 message="Synthetic packing step could not obtain a packing group."
+2026-01-15T11:55:00Z ERROR DemoOrderService code=ITEM_TOTAL_MISMATCH entity=ORD03 correlation=DEMO-CORR-1009 message="Synthetic order validation reported inconsistent item totals."

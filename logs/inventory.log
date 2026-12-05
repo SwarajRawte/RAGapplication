@@ -1,0 +1,5 @@
+# SYNTHETIC DEMO FIXTURE dataset=phase2-v1
+2026-01-15T11:55:00Z ERROR DemoInventoryService code=QUANTITY_MISMATCH entity=INV01 correlation=DEMO-CORR-1004 message="Synthetic reconciliation reported expected=100 actual=82; compare approved database evidence."
+2026-01-15T11:55:00Z WARN DemoInventoryService code=SNAPSHOT_STALE entity=INV02 correlation=DEMO-CORR-1005 message="Synthetic snapshot refresh is overdue."
+2026-01-15T11:55:00Z ERROR DemoInventoryService code=OVER_RESERVED entity=INV03 correlation=DEMO-CORR-1006 message="Synthetic reservation check reported stock below reservations."
+2026-01-15T11:55:00Z INFO DemoInventoryService code=RECONCILED entity=G12 correlation=- message="Synthetic healthy goods reconciliation; no correlation ID was emitted."

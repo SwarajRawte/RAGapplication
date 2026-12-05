@@ -1,0 +1,49 @@
+[
+  {
+    "id": "timeout_burst",
+    "lines": [
+      "2026-01-15T11:55:00Z ERROR Gateway code=UPSTREAM_TIMEOUT entity=GW correlation=C-1 message=\"timeout one\"",
+      "2026-01-15T11:55:10Z ERROR Gateway code=UPSTREAM_TIMEOUT entity=GW correlation=C-1 message=\"timeout two\"",
+      "2026-01-15T11:55:20Z ERROR Gateway code=UPSTREAM_TIMEOUT entity=GW correlation=C-1 message=\"timeout three\""
+    ],
+    "event_lines": [1, 2, 3],
+    "incidents": [
+      {"line_numbers": [1, 2, 3], "primary_code": "UPSTREAM_TIMEOUT", "severity": "HIGH"}
+    ]
+  },
+  {
+    "id": "two_independent_failures",
+    "lines": [
+      "2026-01-15T12:00:00Z ERROR Database code=ORA-00001 entity=ORD-1 correlation=DB-1 message=\"duplicate order\"",
+      "2026-01-15T12:00:05Z ERROR Database code=ORA-00001 entity=ORD-1 correlation=DB-1 message=\"duplicate retry\"",
+      "2026-01-15T12:00:10Z FATAL Worker code=NULL_REFERENCE entity=JOB-1 correlation=APP-1 message=\"missing job payload\""
+    ],
+    "event_lines": [1, 2, 3],
+    "incidents": [
+      {"line_numbers": [1, 2], "primary_code": "ORA-00001", "severity": "HIGH"},
+      {"line_numbers": [3], "primary_code": "NULL_REFERENCE", "severity": "CRITICAL"}
+    ]
+  },
+  {
+    "id": "fallback_window_boundary",
+    "lines": [
+      "2026-01-15T12:00:00Z WARN Inventory code=QUANTITY_MISMATCH entity=SKU-1 correlation=- message=\"first mismatch\"",
+      "2026-01-15T12:06:00Z WARN Inventory code=QUANTITY_MISMATCH entity=SKU-1 correlation=- message=\"later mismatch\""
+    ],
+    "event_lines": [1, 2],
+    "incidents": [
+      {"line_numbers": [1], "primary_code": "QUANTITY_MISMATCH", "severity": "MEDIUM"},
+      {"line_numbers": [2], "primary_code": "QUANTITY_MISMATCH", "severity": "MEDIUM"}
+    ]
+  },
+  {
+    "id": "noise_and_malformed_input",
+    "lines": [
+      "# synthetic evaluation fixture",
+      "2026-01-15T12:10:00Z INFO Gateway code=HEALTHY entity=GW correlation=- message=\"healthy\"",
+      "not a supported log line"
+    ],
+    "event_lines": [2],
+    "incidents": []
+  }
+]
